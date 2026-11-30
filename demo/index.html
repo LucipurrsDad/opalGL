@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpalGL · Live material demo</title>
+<style>
+  :root { color-scheme: dark; font: 16px system-ui, sans-serif; color: #edf3ff; background: #0c101b; }
+  body { max-width: 960px; margin: 0 auto; padding: 24px 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px; }
+  h1 { margin: 0; font-size: 1.5rem; }
+  a { color: #b1ddff; }
+  canvas, #fallback { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 16px; margin: 16px 0; }
+  [hidden] { display: none !important; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+  label { display: inline-flex; align-items: center; gap: 10px; }
+  button, select { padding: 7px 12px; font: inherit; }
+  p { color: #bfcbe1; }
+</style>
+<header>
+  <h1>OpalGL · Live WebGL demo</h1>
+  <a href="https://github.com/LucipurrsDad/opalGL">View source</a>
+</header>
+<canvas id="preview" width="960" height="540" role="img" aria-label="Milky and Black Opal bend the same animated background"></canvas>
+<img id="fallback" src="preview.webp" width="960" height="540" alt="Animated recording of the OpalGL demo" hidden>
+<div class="controls" hidden>
+  <button id="motion" type="button">Pause motion</button>
+  <label>Refraction <input id="refraction" type="range" min="0" max="1.5" step=".01" value=".86"></label>
+  <label>Dark pane <select id="variant"><option>Black Opal</option><option>GPT Special</option></select></label>
+</div>
+<p id="status">Compare the two panes. Move Refraction to zero to see how far the lines bend at the rim.</p>
+<noscript><p><a href="preview.webp">View the animated preview</a>. The interactive demo needs JavaScript and WebGL 2.</p></noscript>
+<script type="module">
+  import { showcase } from "./showcase.js";
+
+  const variant = document.querySelector("#variant");
+  const refraction = document.querySelector("#refraction");
+  const fragment = `
+    uniform float night, refraction, special;
+    vec3 sampleOpalBackdrop(vec2 uv) { return texture(backdrop, uv).rgb; }
+    @material@
+    vec4 materialColor(vec2 p, vec2 local) {
+      return shadeOpal(local, paneSize * .5, radius, p, sceneSize,
+        OpalMaterial(vec4(1., 1., 1., night),
+          mix(vec4(1., 1.45, refraction, .48), vec4(.88, 1.52, refraction, .24), special),
+          mix(vec4(1., .84, 62., .78), vec4(1.18, 1.4, 43., .94), special),
+          mix(vec4(.80, .80, 18., .88), vec4(.93, .94, 20., 1.12), special)));
+    }`;
+  const panes = [
+    { x: 58, y: 154, w: 404, h: 265, radius: 33, title: "Milky Opal", subtitle: "Pale body · pastel spectral facets" },
+    { x: 498, y: 154, w: 404, h: 265, radius: 33, title: "Black Opal", subtitle: "Dark body · saturated mineral pockets" },
+  ];
+  const demo = await showcase({
+    shader: "../shaders/opal.glsl", fragment, uniforms: ["night", "refraction", "special"],
+    title: "OpalGL", subtitle: "TWO OPALS · ONE MOVING BACKDROP",
+    panes: () => panes,
+    setMaterial(gl, u, _pane, index) {
+      gl.uniform1f(u.night, index);
+      gl.uniform1f(u.refraction, Number(refraction.value));
+      gl.uniform1f(u.special, index && variant.selectedIndex ? 1 : 0);
+    },
+  });
+  refraction.addEventListener("input", demo.draw);
+  variant.addEventListener("change", () => {
+    const special = variant.selectedIndex === 1;
+    refraction.value = special ? 1.22 : .86;
+    panes[1].title = variant.value;
+    panes[1].subtitle = special ? "Stronger spectrum · finer facets" : "Dark body · saturated mineral pockets";
+    demo.draw();
+  });
+</script>
+</html>

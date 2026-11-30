@@ -4,22 +4,9 @@ OpalGL is a real-time refractive opal material first developed in FabGUI. It ben
 
 ## Live demo
 
-From this directory, with Qt 6.5+ and Qt Quick Controls:
+[![Milky Opal and Black Opal bending the same moving lines, rendered by the OpalGL shader](demo/preview.webp)](https://lucipurrsdad.github.io/opalGL/demo/)
 
-```bash
-qml6 qt/Preview.qml
-```
-
-Moving lines pass behind the pane. Pause them with **Space** and take **Refraction** to zero to compare the straight and bent lines. The other sliders tune density, internal scattering, spectral intensity, mineral scale, and optical depth. **Automatic** follows the system appearance; switching between Milky and Black interpolates the shader parameters over 1.5 seconds.
-
-| Preset | Appearance |
-| --- | --- |
-| **Milky Opal** | Pale opal with soft transmission and pastel highlights. |
-| **Black Opal** | Dark opal with more saturated internal color. |
-| **GPT Special** | Black Opal with stronger refraction, higher spectral intensity, smaller facets, and a brighter rim. |
-| **My preset** | Save the current controls; the demo keeps this preset in `opalGL-preview.ini` under the user configuration directory. |
-
-The exact built-in recipes are in [`qt/Presets.js`](qt/Presets.js).
+**[Open the interactive demo ↗](https://lucipurrsdad.github.io/opalGL/demo/)** · Compare Milky and Black side by side, switch the dark pane to GPT Special, or take refraction to zero to see the difference at the rim. Runs in a WebGL 2 browser.
 
 ## Qt 6 / QML integration
 
@@ -41,6 +28,8 @@ Opal.OpalMaterial {
 ```
 
 `backdropOrigin` is the pane's top-left in backdrop logical pixels. Set it explicitly when the coordinate spaces differ. `backdropSize` defaults to the provider's dimensions. Use `foreground` for the label color. Tune IOR, tint, density, scattering, depth, mineral scale and complexity, parallax, reflectivity, edge width and highlight, radius, or transition duration directly on the component.
+
+For native development, run `qml6 qt/Preview.qml` with Qt 6.5+ and Qt Quick Controls. The Qt preview adds optical sliders and a saved custom preset. **Automatic** follows the system appearance, and switching between Milky and Black interpolates over 1.5 seconds. The built-in recipes are in [`qt/Presets.js`](qt/Presets.js).
 
 The QSB includes desktop OpenGL/GL ES, Vulkan SPIR-V, Direct3D HLSL and Metal MSL. After editing [`shaders/opal.glsl`](shaders/opal.glsl) or its Qt wrapper, regenerate it with Qt Shader Tools:
 

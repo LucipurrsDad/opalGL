@@ -6,6 +6,10 @@ opalGL/
 ├── LICENSE               GNU GPL v3
 ├── README.md             Demo, host integration, and measured GPU cost
 ├── SESSION.md            Extraction and validation notes
+├── demo/
+│   ├── index.html        Interactive side-by-side WebGL demo
+│   ├── preview.webp      Six-second animated capture embedded in the README
+│   └── showcase.js       Backdrop, shader host, playback, and WebGL fallback
 ├── qt/
 │   ├── OpalMaterial.qml  Reusable Qt Quick pane with interpolated variants
 │   ├── Presets.js        Milky, Black, and GPT Special recipes
