@@ -11,7 +11,7 @@ Window {
     width: 920
     height: 680
     minimumWidth: 520
-    minimumHeight: 450
+    minimumHeight: 565
     visible: true
     title: "OpalGL"
     color: "#151c2c"
@@ -25,9 +25,10 @@ Window {
 
     function applyPreset(index) {
         const values = index < Presets.entries.length ? Presets.entries[index].values : JSON.parse(saved.custom);
+        const normalized = Object.assign({}, Presets.milky, values);
         for (const key in Presets.milky)
-            if (typeof values[key] === "number")
-                pane[key] = values[key];
+            if (typeof normalized[key] === "number")
+                pane[key] = normalized[key];
     }
 
     ColumnLayout {
@@ -143,13 +144,17 @@ Window {
                     ["Scattering", "internalScattering", 0, 1],
                     ["Spectral intensity", "spectralIntensity", 0, 1.5],
                     ["Mineral scale", "mineralScale", 16, 160],
-                    ["Optical depth", "opticalDepth", .15, 2]
+                    ["Optical depth", "opticalDepth", .15, 2],
+                    ["Grain Size", "grainSize", .5, 1.5],
+                    ["Grain Size Randomness", "grainSizeRandomness", 0, 1],
+                    ["Iridescence", "iridescence", 0, 1],
+                    ["Inclusions", "inclusions", 0, 1]
                 ]
                 delegate: RowLayout {
                     id: control
                     required property var modelData
                     Layout.fillWidth: true
-                    Label { text: control.modelData[0]; color: "#e8effa"; Layout.preferredWidth: 105 }
+                    Label { text: control.modelData[0]; color: "#e8effa"; Layout.preferredWidth: 155 }
                     Slider {
                         Layout.fillWidth: true
                         Accessible.name: control.modelData[0]

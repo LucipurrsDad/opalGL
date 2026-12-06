@@ -29,6 +29,8 @@ Opal.OpalMaterial {
 
 `backdropOrigin` is the pane's top-left in backdrop logical pixels. Set it explicitly when the coordinate spaces differ. `backdropSize` defaults to the provider's dimensions. Use `foreground` for the label color. Tune IOR, tint, density, scattering, depth, mineral scale and complexity, parallax, reflectivity, edge width and highlight, radius, or transition duration directly on the component.
 
+Both opals also expose `grainSize` (0.5–1.5, default 1), `grainSizeRandomness` (0–1, default 0), `iridescence` (0–1, default 0.35), and `inclusions` (0–1, default 0). Grain settings change pocket size while retaining the centers and colors. `viewAngle` steers the iridescence; setting iridescence to zero keeps the underlying spectrum and mineral structure. Inclusions adds a separately seeded layer of embedded mineral chips, points, and fine needles. The Qt preview saves the four controls in its custom preset and loads earlier presets with their corresponding defaults.
+
 For native development, run `qml6 qt/Preview.qml` with Qt 6.5+ and Qt Quick Controls. The Qt preview adds optical sliders and a saved custom preset. **Automatic** follows the system appearance, and switching between Milky and Black interpolates over 1.5 seconds. The built-in recipes are in [`qt/Presets.js`](qt/Presets.js).
 
 The QSB includes desktop OpenGL/GL ES, Vulkan SPIR-V, Direct3D HLSL and Metal MSL. After editing [`shaders/opal.glsl`](shaders/opal.glsl) or its Qt wrapper, regenerate it with Qt Shader Tools:
@@ -50,6 +52,8 @@ vec4 opal = shadeOpal(localPx, halfPanePx, radiusPx, backdropPx, backdropSizePx,
 ```
 
 The four `vec4` fields are documented at the top of the core. All geometry is in logical pixels, y down. `opal` has straight alpha; use straight-alpha blending or premultiply `opal.rgb` for a premultiplied host. Keep the backdrop separate from the render target. The same contract applies to offscreen OpenGL and Vulkan hosts. Sampling actual windows or wallpaper outside the application requires a compositor-supplied texture.
+
+The extended overload takes two more arguments: `vec4(grainSize, grainSizeRandomness, iridescence, inclusions)` and `viewAngle`. The original overload keeps the default gemstone values.
 
 ## Performance
 

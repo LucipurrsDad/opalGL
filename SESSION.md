@@ -2,6 +2,12 @@
 
 ## Current build stage
 
+Milky Opal and Black Opal share the gemstone grain, iridescence, and embedded
+inclusion logic. The Qt shader pack and preview presets include the new
+controls, and the old GLSL call still uses the material defaults. FabGUI's
+RX 9070 XT check verified independently adjustable controls, combined
+extremes, deterministic redraw, and light/dark contrast switching.
+
 Standalone Qt Quick material and interactive WebGL demo work independently of FabGUI.
 
 ## What was done

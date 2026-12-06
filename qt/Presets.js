@@ -4,7 +4,8 @@ var milky = {
     mode: 1, substrateDensity: 1, indexOfRefraction: 1.45, refractionStrength: .86,
     internalScattering: .48, opticalDepth: 1, spectralIntensity: .84, mineralScale: 62,
     mineralComplexity: .78, internalParallax: .80, surfaceReflectivity: .80,
-    edgeThickness: 18, edgeHighlightIntensity: .88
+    edgeThickness: 18, edgeHighlightIntensity: .88,
+    grainSize: 1, grainSizeRandomness: 0, iridescence: .35, inclusions: 0
 };
 
 var entries = [
