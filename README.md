@@ -67,4 +67,4 @@ Measured with `EXT_disjoint_timer_query_webgl2` on an AMD Radeon RX 9070 XT (Mes
 
 OpalGL uses a single material pass and up to three backdrop reads, with no time-dependent shader state. In a static host scene, draw again only when the backdrop, bounds, or material settings change.
 
-Derived from the OpalGL implementation in [FabGUI](https://github.com/LucipurrsDad/FabGUI). GPL-3.0; see [LICENSE](LICENSE).
+Derived from the OpalGL implementation in [FabGUI](https://github.com/LucipurrsDad/FabGUI). AGPL-3.0-or-later; see [LICENSE](LICENSE). Versions published before December 8, 2026 were released under GPL-3.0.

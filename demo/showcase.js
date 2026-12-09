@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-only
+// SPDX-License-Identifier: AGPL-3.0-or-later
 // The host supplies one opaque backdrop; the material comes from shaders/.
 export async function showcase({ shader, fragment, uniforms, title, subtitle, caption, panes, setMaterial }) {
   const canvas = document.querySelector("#preview");

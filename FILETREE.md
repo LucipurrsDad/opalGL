@@ -3,7 +3,7 @@
 ```text
 opalGL/
 ├── FILETREE.md           Project layout
-├── LICENSE               GNU GPL v3
+├── LICENSE               GNU Affero GPL v3
 ├── README.md             Demo, host integration, and measured GPU cost
 ├── SESSION.md            Extraction and validation notes
 ├── demo/
